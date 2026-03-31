@@ -1,112 +1,229 @@
-# Tourism NLP Question Answering
-
-A Python-based tourism question answering system using Natural Language Processing.
+# Tourism NLP Question Answering System
 
 ## Overview
 
-This project builds a simple QA system for tourism questions using sentence embeddings and cosine similarity.
+This repository presents a Natural Language Processing (NLP) based tourism question answering system designed to retrieve tourism-related information using semantic search techniques.
+The system leverages transformer-based embeddings and similarity retrieval to answer tourist queries related to major destinations in Uzbekistan.
 
-## Features
+The project was developed as part of a research study on **semantic retrieval for tourism information systems**.
 
-- Preprocesses tourism dataset
-- Generates embeddings using Sentence Transformers
-- Retrieves best answers using cosine similarity
-- Command-line chatbot interface
+---
 
-## Installation
+## Key Features
 
-1. Clone the repository
-2. Install dependencies: `pip install -r requirements.txt`
-3. Train the model: `python src/train_model.py`
-4. Run the chatbot: `python app.py`
+* Tourism Question Answering System
+* Semantic retrieval using Sentence-BERT embeddings
+* Baseline comparison with TF-IDF and FastText models
+* Top-k retrieval evaluation
+* Tourism dataset covering major destinations in Uzbekistan
 
-## Usage
-
-Run `python app.py` and start asking tourism questions.
-
-Example:
-```
-Ask a question: What places can I visit in Samarkand?
-Answer: You can visit Registan Square, Shah-i-Zinda and Bibi-Khanym Mosque.
-```
+---
 
 ## Project Structure
 
-- `data/`: Dataset files
-- `models/`: Trained model and embeddings
-- `src/`: Source code
-  - `preprocess.py`: Text cleaning
-  - `train_model.py`: Embedding generation
-  - `qa_system.py`: QA logic
-- `app.py`: Main application
-- `requirements.txt`: Dependencies
-# Tourism NLP Question Answering System
+```
+tourism-nlp-question-answering
+│
+├── data
+│   └── tourism_dataset.csv
+│
+├── src
+│   ├── preprocess.py
+│   ├── train_model.py
+│   ├── qa_system.py
+│   ├── evaluate.py
+│   ├── evaluate_experiments.py
+│   └── models
+│       ├── tfidf_model.py
+│       ├── fasttext_model.py
+│       └── sbert_model.py
+│
+├── results
+│   └── experiment_results.csv
+│
+├── requirements.txt
+└── README.md
+```
 
-This project presents an AI-based tourism question answering system developed using Natural Language Processing (NLP). The system is designed to assist tourists by providing information about popular tourist attractions based on natural language questions.
-
-## Project Description
-
-Tourism information systems are becoming increasingly important in the era of digital transformation. Traditional tourism information services often require manual search or human interaction. This project introduces an automated question answering system that can respond to tourist queries using semantic similarity.
-
-The system utilizes transformer-based sentence embeddings to represent questions in a vector space and applies cosine similarity to retrieve the most relevant answer from a tourism dataset.
+---
 
 ## System Architecture
 
+```
 User Question
-↓
+      ↓
 Text Preprocessing
-↓
-Sentence Embedding (Sentence Transformers)
-↓
-Similarity Search (Cosine Similarity)
-↓
+      ↓
+Embedding Model
+(TF-IDF / FastText / Sentence-BERT)
+      ↓
+Vector Representation
+      ↓
+Cosine Similarity Retrieval
+      ↓
+Top-k Answer Candidates
+      ↓
 Best Tourism Answer
+```
 
-## Technologies Used
+---
 
-* Python
-* Sentence Transformers (BERT-based embeddings)
-* Scikit-learn
-* Pandas
-* NumPy
+## Dataset Description
 
-## Dataset
+The tourism dataset consists of **1000 question–answer pairs** related to tourism destinations in Uzbekistan.
 
-The dataset contains tourism-related questions and answers about historical and cultural destinations.
+### Cities Included
 
-Example:
+* Samarkand
+* Bukhara
+* Khiva
+* Tashkent
+* Shahrisabz
+* Nukus
+* Termez
 
-| Question                                 | Answer                                            |
-| ---------------------------------------- | ------------------------------------------------- |
-| What places can I visit in Samarkand?    | Registan Square, Shah-i-Zinda, Bibi-Khanym Mosque |
-| What tourist attractions are in Bukhara? | Ark Fortress, Poi-Kalyan complex, Lyabi-Hauz      |
+### Categories
 
-## How to Run
+* Historical
+* Cultural
+* Religious
+* Architecture
+* Museum
+* Activities
+
+Each record contains:
+
+| Field    | Description                    |
+| -------- | ------------------------------ |
+| question | tourism-related query          |
+| answer   | tourism information            |
+| location | city associated with the query |
+| category | tourism category               |
+
+---
+
+## Experiment Setup
+
+Three retrieval models were evaluated:
+
+| Model         | Description                          |
+| ------------- | ------------------------------------ |
+| TF-IDF        | lexical retrieval baseline           |
+| FastText      | word embedding retrieval             |
+| Sentence-BERT | transformer-based semantic retrieval |
+
+### Evaluation Metrics
+
+* Top-1 Accuracy
+* Top-3 Accuracy
+* Top-5 Accuracy
+
+---
+
+## Experiment Results
+
+| Model         | Top-1 | Top-3 | Top-5 |
+| ------------- | ----- | ----- | ----- |
+| TF-IDF        | 0.97  | 0.99  | 1.00  |
+| FastText      | 0.875 | 0.93  | 0.96  |
+| Sentence-BERT | 1.00  | 1.00  | 1.00  |
+
+The results demonstrate that transformer-based embeddings significantly outperform traditional lexical retrieval approaches in tourism question answering tasks.
+
+---
+
+## Installation
+
+Clone the repository:
+
+```
+git clone https://github.com/Abdilatif1909/tourism-nlp-question-answering.git
+cd tourism-nlp-question-answering
+```
 
 Install dependencies:
 
+```
 pip install -r requirements.txt
+```
 
-Train the model:
+---
 
+## Training
+
+```
 python src/train_model.py
+```
 
-Run the chatbot:
+---
 
+## Evaluation
+
+```
+python src/evaluate.py
+```
+
+For full experiment comparison:
+
+```
+python src/evaluate_experiments.py
+```
+
+---
+
+## Example Usage
+
+```
 python app.py
+```
 
-## Example Interaction
+Example query:
 
-User: What can I see in Samarkand?
-System: You can visit Registan Square, Shah-i-Zinda and Bibi-Khanym Mosque.
+```
+What can I see in Samarkand?
+```
 
-## Future Improvements
+Output:
 
-* Multilingual tourism question answering
-* Integration with web applications
-* Large-scale tourism datasets
-* Transformer fine-tuning for domain-specific knowledge
+```
+Registan Square, Shah-i-Zinda and Bibi-Khanym Mosque are major historical attractions in Samarkand.
+```
+
+---
+
+## Research Contribution
+
+This project provides:
+
+* A tourism question answering dataset for Uzbekistan
+* A semantic retrieval system for tourism information
+* Comparative evaluation of TF-IDF, FastText and Sentence-BERT models
+* An open-source tourism NLP research framework
+
+---
+
+## Citation
+
+If you use this repository in your research, please cite:
+
+```
+Meyliyev, A. (2026).
+Tourism NLP Question Answering System using Semantic Retrieval.
+GitHub Repository.
+https://github.com/Abdilatif1909/tourism-nlp-question-answering
+```
+
+---
 
 ## Author
 
-Abdilatif Meyliyev
+**Abdilatif Meyliyev**
+
+University of Information Technologies and Management
+Uzbekistan
+
+---
+
+## License
+
+This project is released for research and academic purposes.
